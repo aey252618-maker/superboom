@@ -1,0 +1,13 @@
+{
+  "name": "superboom",
+  "description": "Claude Code intelligence plugin — daily news, release tracking, feature deep-dives, community pulse, and ecosystem watch. Bilingual Thai/English.",
+  "version": "1.0.0",
+  "author": {
+    "name": "aey252618",
+    "email": "aey.252618@gmail.com"
+  },
+  "homepage": "https://github.com/aey252618-maker/superboom",
+  "repository": "https://github.com/aey252618-maker/superboom",
+  "license": "MIT",
+  "keywords": ["claude-code", "anthropic", "news", "releases", "mcp", "community", "ecosystem", "intelligence", "thai"]
+}

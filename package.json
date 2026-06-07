@@ -1,0 +1,24 @@
+{
+  "name": "superboom",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Claude Code intelligence plugin — news, releases, community pulse, and ecosystem watch",
+  "author": {
+    "name": "aey252618",
+    "email": "aey.252618@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/aey252618-maker/superboom",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aey252618-maker/superboom.git"
+  },
+  "keywords": [
+    "claude-code",
+    "anthropic",
+    "mcp",
+    "skills",
+    "news",
+    "intelligence"
+  ]
+}

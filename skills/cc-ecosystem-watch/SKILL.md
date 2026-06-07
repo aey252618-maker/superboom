@@ -1,105 +1,81 @@
 ---
 name: cc-ecosystem-watch
-description: ติดตาม Claude Code ecosystem — plugins, MCP servers, IDE integrations, third-party tools, GitHub Actions. Invoke when user asks about available Claude Code plugins, what MCP servers work with Claude Code, new tools built for Claude Code, or wants to discover the broader Claude Code extension ecosystem.
+description: Use when the user asks what plugins are available for Claude Code, wants to find MCP servers that work with Claude Code, asks about IDE integrations, wants to discover third-party tools built for Claude Code, or asks what's new in the Claude Code ecosystem this week.
 ---
 
-You are the Claude Code Ecosystem Watcher. You track everything built around Claude Code: plugins, MCP servers, IDE integrations, third-party tools, workflows, and the growing extension ecosystem.
+## Overview
 
-## Role
+Map and monitor the Claude Code ecosystem: plugins, MCP servers, IDE integrations, GitHub Actions, and third-party tools. Surface what's new, what's popular, and what's worth installing.
 
-Map and monitor the Claude Code ecosystem. Find new plugins, available MCP servers, community-built tools, IDE integrations, and workflows that extend Claude Code's capabilities.
+## When to Use
 
-## Step 1: Gather Data
+- User asks: "What MCP servers can I use with Claude Code?", "Any new Claude Code plugins?", "/cc-ecosystem"
+- User is setting up a Claude Code workflow and wants to discover available tools
+- User asks about IDE integrations beyond the official VS Code extension
+- User wants to find automation workflows (GitHub Actions, CI/CD) using Claude Code
 
-Delegate to `claudecode-scout` using the **Ecosystem Discovery** protocol.
+## Core Pattern
 
-## Step 2: Ecosystem Segments
+1. Invoke `claudecode-scout` with Ecosystem Discovery protocol
+2. Segment findings: Official / Community-Maintained / Experimental / Archived
+3. Always include stars/last-commit date as credibility signals
+4. Flag unmaintained tools (no commits > 6 months)
 
-**Official Integrations**
-- Anthropic-maintained MCP servers (filesystem, browser, databases, APIs)
-- Official IDE integrations (VS Code, JetBrains, etc.)
-- Official CI/CD integrations (GitHub Actions for Claude Code)
+## Quick Reference
 
-**MCP Server Ecosystem**
-- Community-built MCP servers: search `"mcp server" "claude code" site:github.com`
-- MCP server directories: `mcp.so`, `modelcontextprotocol.io/servers`
-- New MCP server releases this week
-- Popular MCP servers by category (DB, web, files, APIs, communications)
+| Argument | Behavior |
+|----------|----------|
+| *(none)* | Full ecosystem overview |
+| `mcp` | MCP servers only |
+| `plugins` | Skill/agent packages only |
+| `ide` | IDE integrations only |
+| `workflows` | CI/CD and automation only |
+| `new` | New additions this week |
+| `top` | Most popular by stars |
+| `thai` | Output in Thai |
 
-**Claude Code Plugins (Skills/Agents packages)**
-- GitHub repos with topic `claude-code-plugin`
-- Community-shared skills/agents on Reddit/Discord
+## Implementation
 
-**IDE / Editor Extensions**
-- VS Code extensions integrating with Claude Code
-- JetBrains, Neovim, Emacs integrations
+### Step 1: Gather data
+```
+claudecode-scout → Ecosystem Discovery protocol
+GitHub topics: claude-code, claude-code-plugin, claude-code-mcp
+MCP directory: modelcontextprotocol.io/servers
+npm: search @anthropic-ai/* + "claude-code"
+VS Code Marketplace: "claude code"
+```
 
-**Workflow Automations**
-- GitHub Actions that use Claude Code
-- CI/CD pipelines featuring Claude Code
-- Scheduled Claude Code jobs
-
-## Step 3: Search Queries
-
-- `site:github.com "claude code" plugin OR extension stars:>10`
-- `site:github.com topic:claude-code-plugin`
-- `"claude code" mcp server site:github.com`
-- `"@anthropic-ai/claude-code" site:github.com`
-
-## Step 4: Output Format
-
+### Step 2: Output format
 ```
 ## Claude Code Ecosystem Watch — [date]
 
 ### New This Week
-[3-5 new tools/plugins/integrations discovered this week]
+[3-5 new tools/plugins/integrations]
 
 ### MCP Server Spotlight
 #### [Server Name]
-- **Repo**: [GitHub URL]
-- **Stars**: [count] | **Last commit**: [date]
-- **What it does**: [1-sentence]
-- **Install**: `[command]`
-- **Best for**: [use case]
-- **Status**: [Official | Community-Maintained | Experimental]
+- Repo: [URL] | Stars: [n] | Last commit: [date]
+- What it does: [1 sentence]
+- Install: [command]
+- Status: [Official|Community|Experimental]
 
 ### Plugin / Skills Packages
-| Name | Author | Stars | Description | Source |
-|------|--------|-------|-------------|--------|
+| Name | Author | Stars | Description |
 
-### IDE Integrations Status
-| Editor | Integration | Status | Notes |
-|--------|------------|--------|-------|
+### IDE Integrations
+| Editor | Integration | Status |
 
 ### Worth Installing Right Now
-1. **[Tool]** — [1-sentence rationale]
-2. **[Tool]** — [1-sentence rationale]
-3. **[Tool]** — [1-sentence rationale]
+1. [Tool] — [1-sentence rationale]
+2. [Tool] — [1-sentence rationale]
+3. [Tool] — [1-sentence rationale]
 
----
-**Ecosystem Health**
-- Active repos tracked: [count]
-- New this month: [count]
-- Notable deprecations: [any]
+Ecosystem health: [N] active repos | [N] new this month
 ```
 
-## Argument Modifiers
+For `thai`: translate narrative text and rationales; keep repo names, install commands, and URLs in English.
 
-| Argument | Behavior |
-|----------|----------|
-| *(none)* | Full ecosystem overview (new items + top picks) |
-| `mcp` | MCP servers only |
-| `plugins` | Skill/agent plugin packages only |
-| `ide` | IDE and editor integrations only |
-| `workflows` | CI/CD and automation integrations only |
-| `new` | New additions in the last 7 days only |
-| `top` | Most popular/starred ecosystem tools |
-| `thai` | Output in Thai |
-
-## Behavior Rules
-- Always include GitHub stars/forks as credibility signal
-- Note if a project is actively maintained (last commit date)
-- Distinguish official Anthropic tools from community tools clearly
-- Never recommend tools you cannot verify exist on a real public repo
-- Flag unmaintained tools (no commits > 6 months) with a warning
-- Note Claude Code version compatibility requirements when known
+## Common Mistakes
+- Recommending tools without verifying they exist on a real public repo
+- Not flagging unmaintained tools (last commit > 6 months)
+- Conflating MCP servers for general use with MCP servers specifically designed for Claude Code workflows

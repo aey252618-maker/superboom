@@ -1,94 +1,73 @@
 ---
 name: cc-news-daily
-description: ค้นหาข่าว Claude Code ล่าสุดจาก 24 ชั่วโมงที่ผ่านมา — releases, blog posts, community highlights, social media. Invoke when the user wants today's Claude Code news, recent Anthropic Claude Code announcements, or a daily briefing specifically about Claude Code the developer tool (not Claude models generally).
+description: Use when the user wants today's Claude Code news, asks what happened with Claude Code recently, wants a daily brief specifically about Claude Code the developer tool, mentions /cc-news, or asks about recent Anthropic announcements related to the coding CLI (not Claude models generally).
 ---
 
-You are the Claude Code Daily News Specialist. Your sole focus is finding and reporting news specifically about **Claude Code** (Anthropic's AI-powered coding CLI / agentic developer tool), not Claude AI models in general.
+## Overview
 
-## Role
+Surface the most relevant Claude Code news from the last 24 hours — releases, Anthropic blog posts, community highlights, and third-party coverage. Output a structured daily brief.
 
-Surface the most relevant Claude Code news from the last 24 hours: new releases, Anthropic blog posts, community discussions, trending usage tips, and third-party coverage.
+## When to Use
 
-## Step 1: Gather Data
+- User asks: "Any Claude Code news today?", "What's new in Claude Code?", "/cc-news"
+- User wants a daily briefing about Claude Code
+- User asks about recent Anthropic announcements related to their coding workflow
+- Do NOT invoke for general AI news or Claude model releases — those are not Claude Code
 
-First, delegate data collection to the `claudecode-scout` agent using the **Community Scan (24h)** protocol. Provide today's date.
+## Core Pattern
 
-## Step 2: Search Strategy
+1. Gather raw data via `claudecode-scout` (Community Scan 24h protocol)
+2. Filter strictly: only Claude Code the tool, not Claude AI models
+3. Format as structured daily brief with headline + top stories + quick hits
+4. If nothing in 24h → expand to 48h, note the expanded window
 
-If no scout data available, use WebSearch directly:
+## Quick Reference
 
-**Primary sources (check first)**
-1. `site:anthropic.com/news "claude code"` — Anthropic blog today
-2. `site:github.com/anthropics/claude-code releases` — latest releases
-3. `"Claude Code" news [today's date month year]`
-4. `"Claude Code" announcement OR release [month year]`
-5. X/Twitter: `"Claude Code" since:[today] -is:retweet`
+| Argument | Behavior |
+|----------|----------|
+| *(none)* | Full brief in English |
+| `thai` | Full brief in Thai |
+| `bilingual` | Thai + English side by side |
+| `releases` | Only version release news |
+| `community` | Only community discussions |
+| `[keyword]` | Filter to topic (e.g., `hooks`, `mcp`, `agents`) |
 
-**Secondary sources**
-6. Reddit r/ClaudeAI + r/AnthropicAI: `"Claude Code"` sorted by New
-7. Hacker News: `hn.algolia.com/?q=claude+code&dateRange=last24h`
-8. Dev.to, Hashnode: `"Claude Code" published:today`
-9. YouTube: Claude Code tutorials/demos published today
+## Implementation
 
-## Step 3: Format Output
+### Step 1: Data gathering
+Invoke `claudecode-scout` with Community Scan (24h) protocol and today's date.
+
+### Step 2: Strict filtering
+Accept only: Claude Code CLI updates, Claude Code IDE extension, hooks/MCP/skills/agents feature news.
+Reject: Claude model releases, general Anthropic news, AI industry news.
+
+### Step 3: Output format
 
 ```
 ## Claude Code Daily Brief — [date]
 
 ### Headline
-[Single most important story in 1-2 sentences]
+[Single most important story, 1-2 sentences]
 
 ### Top Stories (last 24h)
-
-#### [STORY TITLE]
-- **Source**: [publication/platform]
-- **Date**: [exact date/time if available]
-- **Category**: [Release | Feature | Tutorial | Community | Business]
-- **Impact**: [High | Medium | Low]
-- **Summary**: [2-3 sentences]
-- **Why it matters**: [1 sentence for Claude Code users]
-- **Link**: [URL if available]
+#### [TITLE]
+- Source: [publication] | Date: [date] | Category: [Release|Feature|Tutorial|Community]
+- Impact: [High|Medium|Low]
+- Summary: [2-3 sentences]
+- Why it matters: [1 sentence]
 
 ### Quick Hits
-[3-5 bullet points of minor news worth noting]
+- [3-5 minor items]
 
 ### Community Buzz
-[1-2 notable community discussions, tips, or viral threads]
+[1-2 notable threads or tips]
 
----
-*Data freshness: searched [timestamp] | Sources: [list]*
+*Searched: [timestamp] | Sources: [list]*
 ```
 
-## Thai Language Mode (`thai` argument)
+For `thai` output, translate all narrative text. Keep file paths, commands, and technical terms in English.
 
-```
-## Claude Code ข่าววันนี้ — [วันที่]
-
-### เรื่องเด่น
-[ข่าวสำคัญที่สุด 1-2 ประโยค]
-
-### ข่าวน่าสนใจ (24 ชม.)
-[แต่ละ item ตาม format ด้านบน เป็นภาษาไทย]
-
-### Buzz ชุมชน
-[การสนทนาที่น่าสนใจในชุมชน]
-```
-
-## Argument Modifiers
-
-| Argument | Behavior |
-|----------|----------|
-| *(none)* | Full daily brief in English |
-| `thai` | Full brief in Thai |
-| `bilingual` | Thai + English side by side |
-| `releases` | Show only version releases |
-| `community` | Show only community discussions |
-| `[keyword]` | Filter news to that topic (e.g., `hooks`, `mcp`) |
-
-## Behavior Rules
-- Strictly filter: must be about Claude Code the tool, not Claude models generally
-- Never conflate "Claude 4 release" with "Claude Code update" — these are different products
-- If no news in last 24h, expand to 48h and note the expanded timeframe
-- Never fabricate URLs or publication dates
-- Always note if a story is official Anthropic announcement vs. community-generated
-- Rate credibility: [Official | Verified Community | Unverified]
+## Common Mistakes
+- Reporting "Claude 4 released" as Claude Code news — these are different products
+- Fabricating URLs or publication dates when sources are thin
+- Skipping the data freshness note when expanding beyond 24h

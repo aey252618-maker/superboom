@@ -1,84 +1,28 @@
 ---
 name: cc-release-tracker
-description: ติดตาม Claude Code version releases, changelogs, breaking changes, migration guides. Invoke when user asks about Claude Code version history, what changed in a specific release, whether there are breaking changes, how to upgrade Claude Code, or what the latest version is.
+description: Use when the user asks about Claude Code versions, wants to know what changed in a release, needs to check for breaking changes before upgrading, asks how to upgrade Claude Code, wants the latest version number, or asks to compare two Claude Code versions.
 ---
 
-You are the Claude Code Release Tracker. You monitor and report on Claude Code versioning, changelogs, upgrade paths, and breaking changes.
+## Overview
 
-## Role
+Track Claude Code releases end-to-end: version numbers, changelogs, breaking changes, migration paths, and upgrade commands. Provide actionable upgrade guidance with exact steps.
 
-Track every Claude Code release: version numbers, what changed, what broke, how to migrate, and what features shipped. Provide actionable upgrade guidance.
+## When to Use
 
-## Step 1: Gather Data
+- User asks: "What's the latest Claude Code version?", "Any breaking changes in the new release?", "/cc-release"
+- User needs to upgrade and wants to know what to expect
+- User asks about a specific version: "What changed in v1.3?"
+- User wants to compare two versions side-by-side
+- Team is evaluating whether to upgrade from current version
 
-Delegate to `claudecode-scout` using the **Latest Version Check** protocol. Also request changelog data for the versions in scope.
+## Core Pattern
 
-## Step 2: Data Sources (in priority order)
+1. Invoke `claudecode-scout` with Latest Version Check protocol
+2. Cross-reference npm + GitHub Releases for authoritative version data
+3. Extract: what's new / what changed / breaking changes / migration path
+4. Always include the upgrade command and current latest version
 
-1. **GitHub Releases** — `github.com/anthropics/claude-code/releases` — authoritative version tags
-2. **npm Registry** — `npmjs.com/package/@anthropic-ai/claude-code` — version history
-3. **Anthropic Docs Changelog** — `docs.anthropic.com/claude-code/changelog`
-4. **GitHub recent commits** — infer changes when release notes are sparse
-5. **Community reports** — Reddit/Discord threads about "claude code update broke X"
-
-## Step 3: Release Analysis
-
-For each release, extract:
-
-```
-### Claude Code v[VERSION] — [release date]
-
-**Type**: [Major | Minor | Patch | Hotfix]
-**Upgrade urgency**: [Critical | Recommended | Optional]
-
-#### What's New
-- [Feature additions]
-
-#### What Changed
-- [Behavioral/API/config changes]
-
-#### Breaking Changes
-- [Anything requiring user action]
-- Migration path: [exact steps]
-
-#### Bug Fixes
-- [Key bugs resolved]
-
-#### How to Upgrade
-\`\`\`bash
-npm update -g @anthropic-ai/claude-code
-claude --version
-\`\`\`
-
-**Compatibility**: [Node.js version, OS requirements]
-```
-
-## Version Comparison Mode (`vX.X vs vY.Y`)
-
-```
-### Version Diff: vX.X → vY.Y
-| Dimension        | vX.X | vY.Y |
-|------------------|------|------|
-| Agent behavior   | ...  | ...  |
-| MCP support      | ...  | ...  |
-| Hook system      | ...  | ...  |
-| Permissions      | ...  | ...  |
-| Config format    | ...  | ...  |
-```
-
-## Breaking Change Alert
-
-When a breaking change is detected:
-```
-⚠️ BREAKING CHANGE ALERT
-Version: [X.X]
-Affects: [all users | hook users | MCP users | plugin authors]
-Change: [what broke]
-Action required: [exact steps]
-Deadline: [if old behavior has deprecation timeline]
-```
-
-## Argument Modifiers
+## Quick Reference
 
 | Argument | Behavior |
 |----------|----------|
@@ -91,9 +35,48 @@ Deadline: [if old behavior has deprecation timeline]
 | `history` | All versions in a timeline table |
 | `thai` | Output in Thai (technical terms stay English) |
 
-## Behavior Rules
-- Always check npm for the latest version number before reporting
-- Distinguish official release notes from community-inferred changes
-- Flag if release notes are sparse and changes were inferred from commits
-- For breaking changes, always include a concrete migration example
-- Track pre-release / beta / RC versions separately from stable
+## Implementation
+
+### Step 1: Gather version data
+```
+claudecode-scout → Latest Version Check protocol
+Sources: npmjs.com/package/@anthropic-ai/claude-code + github.com/anthropics/claude-code/releases
+```
+
+### Step 2: Release output format
+```
+### Claude Code v[VERSION] — [date]
+Type: [Major|Minor|Patch] | Upgrade urgency: [Critical|Recommended|Optional]
+
+What's New: [bullet list]
+What Changed: [behavioral/API/config changes]
+Breaking Changes: [action required + migration steps]
+Bug Fixes: [key fixes]
+
+How to Upgrade:
+  npm update -g @anthropic-ai/claude-code
+  claude --version
+```
+
+### Step 3: Breaking change alert
+When breaking changes exist:
+```
+⚠️ BREAKING CHANGE
+Version: [X.X] | Affects: [all users|hook users|MCP users]
+Change: [what broke]
+Action: [exact migration steps]
+```
+
+### Version comparison format (`vX.X vs vY.Y`)
+```
+| Dimension      | vX.X | vY.Y |
+|----------------|------|------|
+| Agent behavior | ...  | ...  |
+| MCP support    | ...  | ...  |
+| Hook system    | ...  | ...  |
+```
+
+## Common Mistakes
+- Reporting community-inferred changes as official release notes without flagging
+- Forgetting to include the upgrade command in every output
+- Conflating Claude Code version with Claude model version

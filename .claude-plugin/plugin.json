@@ -1,15 +1,15 @@
 {
   "name": "superboom",
   "version": "1.0.0",
-  "description": "Claude Code news intelligence — track releases, community pulse, ecosystem, and feature deep-dives. Your always-on scout for everything Claude Code.",
+  "description": "Claude Code intelligence plugin — daily news, release tracking, feature deep-dives, community pulse, and ecosystem watch. Bilingual Thai/English.",
   "author": {
     "name": "aey252618",
     "email": "aey.252618@gmail.com"
   },
-  "homepage": "https://github.com/aey252618/superboom",
+  "homepage": "https://github.com/aey252618-maker/superboom",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aey252618/superboom.git"
+    "url": "https://github.com/aey252618-maker/superboom.git"
   },
   "license": "MIT",
   "keywords": [
@@ -33,61 +33,34 @@
     {
       "name": "cc-news-daily",
       "path": "skills/cc-news-daily/SKILL.md",
-      "description": "ค้นหาข่าว Claude Code ล่าสุดจาก 24h — releases, blog posts, community highlights"
+      "description": "Daily Claude Code news brief — last 24h releases, blog posts, community highlights"
     },
     {
       "name": "cc-release-tracker",
       "path": "skills/cc-release-tracker/SKILL.md",
-      "description": "ติดตาม Claude Code version releases, changelogs, breaking changes, upgrade paths"
+      "description": "Version releases, changelogs, breaking changes, upgrade paths"
     },
     {
       "name": "cc-feature-spotlight",
       "path": "skills/cc-feature-spotlight/SKILL.md",
-      "description": "Deep dive ลงใน Claude Code feature ที่ระบุ — agents, hooks, MCP, skills, permissions"
+      "description": "Deep-dive into any Claude Code feature — agents, hooks, MCP, skills, permissions"
     },
     {
       "name": "cc-community-pulse",
       "path": "skills/cc-community-pulse/SKILL.md",
-      "description": "ตรวจ Claude Code community sentiment — GitHub issues, Reddit, X/Twitter, HN"
+      "description": "Community sentiment across GitHub issues, Reddit, HN, X/Twitter"
     },
     {
       "name": "cc-ecosystem-watch",
       "path": "skills/cc-ecosystem-watch/SKILL.md",
-      "description": "ติดตาม Claude Code ecosystem — plugins, MCP servers, IDE integrations, third-party tools"
-    }
-  ],
-  "commands": [
-    {
-      "name": "cc-news",
-      "path": "commands/cc-news.md",
-      "description": "ข่าว Claude Code วันนี้"
-    },
-    {
-      "name": "cc-release",
-      "path": "commands/cc-release.md",
-      "description": "Release tracking และ changelog"
-    },
-    {
-      "name": "cc-feature",
-      "path": "commands/cc-feature.md",
-      "description": "Feature deep-dive"
-    },
-    {
-      "name": "cc-community",
-      "path": "commands/cc-community.md",
-      "description": "Community pulse"
-    },
-    {
-      "name": "cc-ecosystem",
-      "path": "commands/cc-ecosystem.md",
-      "description": "Ecosystem watch"
+      "description": "Plugins, MCP servers, IDE integrations, third-party tools ecosystem"
     }
   ],
   "agents": [
     {
       "name": "claudecode-scout",
       "path": "agents/claudecode-scout.md",
-      "description": "Intelligence-gathering agent สำหรับ Claude Code — ค้นหาข้อมูลดิบจากทุกแหล่ง"
+      "description": "Shared data-gathering agent for all cc-* skills"
     }
   ]
 }
