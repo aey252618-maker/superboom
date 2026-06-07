@@ -1,75 +1,20 @@
 {
-  "id": "superboom",
-  "displayName": "Superboom — Claude Code Intelligence",
-  "tagline": "Your always-on scout for Claude Code news, releases, community, and ecosystem",
-  "description": "Superboom adds five specialized intelligence flows for tracking everything Claude Code. Whether you want today's news, the latest release changelog, a deep-dive on hooks or MCP, what the community is saying, or what's new in the plugin ecosystem — superboom has a dedicated skill for it. Built with bilingual Thai/English support.",
-  "version": "1.0.0",
-  "author": {
+  "name": "superboom",
+  "description": "Superboom marketplace — Claude Code intelligence plugin with 5 skill flows: daily news, release tracking, feature deep-dives, community pulse, and ecosystem watch. Bilingual Thai/English.",
+  "owner": {
     "name": "aey252618",
-    "email": "aey.252618@gmail.com",
-    "url": "https://github.com/aey252618"
+    "email": "aey.252618@gmail.com"
   },
-  "repository": "https://github.com/aey252618/superboom",
-  "license": "MIT",
-  "categories": [
-    "news",
-    "developer-tools",
-    "productivity",
-    "research",
-    "monitoring"
-  ],
-  "tags": [
-    "claude-code",
-    "anthropic",
-    "news-intelligence",
-    "release-tracker",
-    "mcp",
-    "ecosystem",
-    "community",
-    "bilingual",
-    "thai"
-  ],
-  "skills": [
+  "plugins": [
     {
-      "name": "cc-news-daily",
-      "displayName": "CC News Daily",
-      "description": "Latest Claude Code news from the last 24 hours — releases, blog posts, community buzz",
-      "trigger": "Invoke with /cc-news or when user asks for today's Claude Code news",
-      "languages": ["en", "th"]
-    },
-    {
-      "name": "cc-release-tracker",
-      "displayName": "CC Release Tracker",
-      "description": "Track Claude Code versions, changelogs, breaking changes, and upgrade paths",
-      "trigger": "Invoke with /cc-release or when user asks about Claude Code versions or upgrades",
-      "languages": ["en", "th"]
-    },
-    {
-      "name": "cc-feature-spotlight",
-      "displayName": "CC Feature Spotlight",
-      "description": "Deep-dive documentation and examples for any Claude Code feature",
-      "trigger": "Invoke with /cc-feature or when user asks how a Claude Code feature works",
-      "languages": ["en", "th"]
-    },
-    {
-      "name": "cc-community-pulse",
-      "displayName": "CC Community Pulse",
-      "description": "Monitor Claude Code community discussions, bugs reported, and feature requests",
-      "trigger": "Invoke with /cc-community or when user asks what the community is saying about Claude Code",
-      "languages": ["en", "th"]
-    },
-    {
-      "name": "cc-ecosystem-watch",
-      "displayName": "CC Ecosystem Watch",
-      "description": "Discover Claude Code plugins, MCP servers, IDE integrations, and third-party tools",
-      "trigger": "Invoke with /cc-ecosystem or when user asks about tools built for Claude Code",
-      "languages": ["en", "th"]
+      "name": "superboom",
+      "description": "Claude Code intelligence plugin — daily news, release tracking, feature deep-dives, community pulse, and ecosystem watch. Bilingual Thai/English.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "aey252618",
+        "email": "aey.252618@gmail.com"
+      }
     }
-  ],
-  "readme": "README.md",
-  "changelog": "CHANGELOG.md",
-  "minClaudeCodeVersion": "1.0.0",
-  "permissions": [
-    "WebSearch"
   ]
 }
